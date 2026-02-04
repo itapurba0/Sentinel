@@ -1,0 +1,27 @@
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+env/
+venv/
+.python-version
+.idea/
+.vscode/
+.DS_Store
+logs/
+
+# Data artifacts
+data/processed/
+data/live_stream/
+models/*.pth
+models/*.npz
+models/*.txt
+
+# Keep sample raw data but ignore everything else
+data/raw/*
+!data/raw/sample_packets.csv
+
+# Build artifacts
+dist/
+build/
+.pytest_cache/

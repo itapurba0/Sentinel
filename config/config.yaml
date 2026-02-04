@@ -1,0 +1,40 @@
+features:
+  - length
+  - src_port
+  - dst_port
+paths:
+  raw_data: data/raw/sample_packets.csv
+  live_stream: data/live_stream/live_stream.csv
+  processed_data: data/processed/normalized_features.npy
+  preprocessing_stats: models/preprocessing_stats.npz
+  threshold: models/threshold.txt
+  model_checkpoint: models/autoencoder.pth
+capture:
+  interface: wlp0s20f3
+  packet_limit: 200
+  timeout: 50
+  window_seconds: 5
+  min_events: 10
+  mode: real
+  synthetic_limit: 500
+  use_sudo: true
+alerts:
+  log: /var/log/sentinel_alerts.log
+  fallback: logs/sentinel_alerts.log
+  watchlist_ips:
+    - 10.30.233.219
+    - 2409:40e1:25:77a0:95b4:d5bf:1283:fe3
+    - 2409:40e1:25:77a0:31c0:3fde:6392:5639
+  watchlist_log: logs/watchlist_alerts.log
+  watchlist_fallback: logs/watchlist_alerts_fallback.log
+observability:
+  metrics_log: logs/metrics.csv
+pca:
+  n_components: 3
+model:
+  hidden_dims:
+    - 32
+    - 16
+  epochs: 10
+  batch_size: 32
+  learning_rate: 0.001

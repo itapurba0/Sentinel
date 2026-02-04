@@ -1,0 +1,17 @@
+[Unit]
+Description=Sentinel Network Anomaly Detector
+After=network.target
+
+[Service]
+Type=simple
+User=sentinel
+WorkingDirectory=/home/apurba-roy/Developments/Sentinel
+Environment=PYTHONPATH=/home/apurba-roy/Developments/Sentinel
+ExecStart=/usr/bin/python3 -m src.detector --config /home/apurba-roy/Developments/Sentinel/config/config.yaml
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
